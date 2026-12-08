@@ -1,4 +1,3 @@
-
 // ========================================
 // LITTLE.SPACE — INTERACTIVE TRAVEL MAP
 // ========================================
@@ -16,6 +15,7 @@ const visitedCountries = {
     NPL: "Nepal",
     FRA: "France",
     CHE: "Switzerland",
+    AUS: "Australia",
     AUT: "Austria",
     SVN: "Slovenia",
     HRV: "Croatia",

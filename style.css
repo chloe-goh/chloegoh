@@ -1,7 +1,6 @@
-/* -----------------------------
+/* ----------------------------------------------------------
    GLOBAL VARIABLES
------------------------------ */
-
+---------------------------------------------------------- */
 :root {
     --background: #f8f7f2;
     --surface: #ffffff;
@@ -9,10 +8,9 @@
     --muted: #85857d;
     --accent: #8b9b85;
     --border: #e8e6de;
-
     --edu: #b98568;
+    --land: #e8e6de;
     --nav-height: 80px;
-
     --heading-font: 'Playfair Display', serif;
     --body-font: 'DM Sans', sans-serif;
 }
@@ -25,18 +23,21 @@ body.dark-mode {
     --accent: #a8b99e;
     --border: #41443e;
     --edu: #d6a98f;
+    --land: #3a3e38;
 }
 
-
-/* -----------------------------
-   GENERAL STYLING
------------------------------ */
-
+/* ----------------------------------------------------------
+   GENERAL
+---------------------------------------------------------- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
 }
 
 body {
@@ -45,37 +46,37 @@ body {
     font-family: var(--body-font);
     line-height: 1.7;
     transition: background 0.3s, color 0.3s;
+    overflow-x: hidden; /* Prevents horizontal scroll from off-screen menu */
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; background: none; border: none; }
+img { width: 100%; display: block; object-fit: cover; }
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 0 35px;
 }
 
-button {
-    font: inherit;
-    cursor: pointer;
-}
+.muted { color: var(--muted); font-size: 13px; }
 
-img {
-    width: 100%;
-    display: block;
-    object-fit: cover;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 
-/* -----------------------------
-   NAVIGATION
------------------------------ */
+/* ----------------------------------------------------------
+   NAVIGATION & MOBILE MENU
+---------------------------------------------------------- */
 
 .navbar {
     position: sticky;
     top: 0;
     z-index: 100;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-
     height: var(--nav-height);
     padding: 0 8%;
     background: var(--background);
@@ -86,16 +87,22 @@ img {
     font-family: var(--heading-font);
     font-size: 22px;
     font-weight: 600;
+    z-index: 102;
 }
 
+/* Desktop Links: centered */
 .nav-links {
     display: flex;
     gap: 28px;
     font-size: 13px;
+    flex: 1;
+    justify-content: center;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active-link {
     color: var(--accent);
+    font-weight: 700;
 }
 
 #theme-toggle {
@@ -105,18 +112,105 @@ img {
     border-radius: 50%;
     width: 38px;
     height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 102;
 }
 
-
-/* -----------------------------
-   HERO SECTION
------------------------------ */
-
-main {
-    max-width: 1150px;
-    margin: auto;
-    padding: 0 35px;
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 102;
 }
+
+/* Hamburger Button (Hidden on Desktop) */
+.mobile-menu-btn {
+    display: none;
+    font-size: 20px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* ----------------------------------------------------------
+   MOBILE MENU (Max Width 750px)
+---------------------------------------------------------- */
+
+@media (max-width: 750px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    /* Show the hamburger; keep it + the theme toggle aligned right */
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .nav-controls {
+        gap: 12px;
+        margin-left: auto;
+    }
+
+    /* Collapsible dropdown menu below the navbar */
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+        z-index: 101;
+    }
+
+    .nav-links.open {
+        display: flex;
+        animation: fadeIn 0.2s ease;
+    }
+
+    .nav-links a {
+        padding: 16px 0;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+        font-size: 15px;
+        font-family: var(--heading-font);
+    }
+
+    .nav-links a:last-child {
+        border-bottom: none;
+    }
+
+    body.dark-mode .nav-links {
+        background: var(--surface);
+    }
+
+    /* Layout adjustments for mobile */
+    main {
+        padding: 0 22px;
+    }
+
+    .hero {
+        padding: 90px 0;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .interest-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ----------------------------------------------------------
+   HOME: HERO
+---------------------------------------------------------- */
 
 .hero {
     padding: 125px 0 110px;
@@ -185,9 +279,9 @@ main {
 }
 
 
-/* -----------------------------
+/* ----------------------------------------------------------
    SECTIONS
------------------------------ */
+---------------------------------------------------------- */
 
 .section {
     padding: 85px 0;
@@ -212,9 +306,45 @@ main {
 }
 
 
-/* -----------------------------
-   ABOUT
------------------------------ */
+/* ----------------------------------------------------------
+   INNER PAGES: FULL-SCREEN OPENING
+---------------------------------------------------------- */
+
+.page-hero {
+    max-width: 750px;
+    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100svh - var(--nav-height));
+    padding: 70px max(8%, calc((100% - 1370px) / 2));
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-hero h1 {
+    max-width: 850px;
+    font-family: var(--heading-font);
+    font-size: clamp(55px, 8vw, 82px);
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+.page-hero h1 em {
+    color: var(--accent);
+}
+
+.page-hero > p:last-child {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ----------------------------------------------------------
+   HOME: ABOUT
+---------------------------------------------------------- */
 
 .about-content {
     display: grid;
@@ -240,51 +370,31 @@ main {
     margin-bottom: 15px;
 }
 
-.about-tags {
+/* fills the screen when reached from "want to know me" */
+#about {
+    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100svh - var(--nav-height));
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 25px;
+    flex-direction: column;
+    justify-content: center;
+    border-top: none;
 }
 
-.about-tags span {
-    border: 1px solid var(--border);
-    border-radius: 30px;
-    padding: 6px 13px;
-    font-size: 11px;
+/* single column while the profile photo is hidden;
+   delete this rule when the photo returns */
+#about .about-content {
+    grid-template-columns: 1fr;
+    max-width: 720px;
 }
 
 
-/* -----------------------------
-   PROJECT CARDS
------------------------------ */
-
-.filter-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
-}
-
-.filter-btn {
-    padding: 8px 17px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text);
-    border-radius: 30px;
-    font-size: 12px;
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-    background: var(--accent);
-    color: white;
-    border-color: var(--accent);
-}
+/* ----------------------------------------------------------
+   PROJECTS
+---------------------------------------------------------- */
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 25px;
 }
 
@@ -300,20 +410,10 @@ main {
     transform: translateY(-5px);
 }
 
-.project-card.hidden {
-    display: none;
-}
-
-.project-image img {
-    aspect-ratio: 4 / 3;
-    border-radius: 4px;
-}
-
 .project-type {
     font-size: 10px;
     letter-spacing: 1px;
     color: var(--accent);
-    margin-top: 0;
 }
 
 .project-card h3 {
@@ -327,11 +427,6 @@ main {
     font-size: 12px;
     color: var(--muted);
     margin-bottom: 15px;
-}
-
-.project-link {
-    font-size: 12px;
-    color: var(--accent);
 }
 
 .project-card .achievement-list {
@@ -350,9 +445,17 @@ main {
     color: var(--accent);
 }
 
-/* -----------------------------
-   INTERESTS
------------------------------ */
+.status-label {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 15px;
+}
+
+
+/* ----------------------------------------------------------
+   SHARED: INTEREST CARDS AND JOURNAL NOTE
+---------------------------------------------------------- */
 
 .interest-grid {
     display: grid;
@@ -373,13 +476,8 @@ main {
     transform: translateY(-4px);
 }
 
-.interest-card span {
-    font-size: 26px;
-}
-
 .interest-card h3 {
     font-size: 15px;
-    margin-top: 15px;
 }
 
 .interest-card p {
@@ -387,23 +485,12 @@ main {
     color: var(--muted);
 }
 
-
-/* -----------------------------
-   JOURNAL
------------------------------ */
-
 .journal-entry {
     padding: 30px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 6px;
     max-width: 650px;
-}
-
-.journal-entry .muted {
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--accent);
 }
 
 .journal-entry h3 {
@@ -418,9 +505,9 @@ main {
 }
 
 
-/* -----------------------------
+/* ----------------------------------------------------------
    FOOTER
------------------------------ */
+---------------------------------------------------------- */
 
 footer {
     text-align: center;
@@ -457,110 +544,9 @@ footer p {
 }
 
 
-/* -----------------------------
-   MOBILE RESPONSIVENESS
------------------------------ */
-
-@media (max-width: 750px) {
-
-    .navbar {
-        padding: 0 5%;
-    }
-
-    .nav-links {
-        display: none;
-    }
-
-    main {
-        padding: 0 22px;
-    }
-
-    .hero {
-        padding: 90px 0;
-    }
-
-    .about-content {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .about-image {
-        max-width: 400px;
-    }
-
-    .project-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .interest-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .project-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .section-heading h2 {
-        font-size: 34px;
-    }
-
-    .hero h1 {
-        font-size: 58px;
-    }
-
-}
-
-
-/* -----------------------------
-   MULTI-PAGE NAVIGATION
------------------------------ */
-
-.nav-links a.active-link {
-    color: var(--accent);
-    font-weight: 700;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: var(--nav-height);
-}
-
-
-/* -----------------------------
-   PAGE INTRODUCTION
------------------------------ */
-
-.page-hero {
-    padding: 100px 0 90px;
-    max-width: 750px;
-}
-
-.page-hero h1 {
-    font-family: var(--heading-font);
-    font-size: clamp(55px, 8vw, 82px);
-    line-height: 1.15;
-    font-weight: 500;
-    margin: 20px 0;
-}
-
-.page-hero h1 em {
-    color: var(--accent);
-}
-
-.page-hero > p:last-child {
-    color: var(--muted);
-    max-width: 520px;
-    font-size: 14px;
-}
-
-
-/* -----------------------------
-   INTERACTIVE SKILLS
------------------------------ */
+/* ----------------------------------------------------------
+   EXPERIENCE: SKILLS
+---------------------------------------------------------- */
 
 .skill-tabs {
     display: flex;
@@ -631,15 +617,10 @@ html {
     transform: translateY(-3px);
 }
 
-.muted {
-    color: var(--muted);
-    font-size: 13px;
-}
 
-
-/* -----------------------------
-   RESUME DOWNLOAD CARD
------------------------------ */
+/* ----------------------------------------------------------
+   EXPERIENCE: RESUME DOWNLOAD CARD
+---------------------------------------------------------- */
 
 .resume-container {
     background: var(--surface);
@@ -666,114 +647,9 @@ html {
 }
 
 
-/* -----------------------------
-   STATUS LABELS
------------------------------ */
-
-.status-label {
-    display: inline-block;
-    font-size: 11px;
-    color: var(--accent);
-    margin-top: 15px;
-}
-
-
-/* -----------------------------
-   INTEREST PHOTO GALLERY
------------------------------ */
-
-.interest-photo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 35px;
-}
-
-.photo-card {
-    overflow: hidden;
-}
-
-.photo-card img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    border-radius: 6px;
-    transition: transform 0.4s;
-}
-
-.photo-card:hover img {
-    transform: scale(1.03);
-}
-
-.photo-card p {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 10px;
-}
-
-
-/* -----------------------------
-   CONTACT BUTTON
------------------------------ */
-
-.contact-button {
-    display: inline-block;
-    margin-top: 20px;
-}
-
-
-/* -----------------------------
-   ANIMATIONS
------------------------------ */
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-/* -----------------------------
-   MOBILE
------------------------------ */
-
-@media (max-width: 750px) {
-
-    .page-hero {
-        padding: 75px 0;
-    }
-
-    .interest-photo-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .resume-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .interest-photo-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .skill-display {
-        padding: 20px;
-    }
-
-}
-
-/* -----------------------------
-   CAREER TIMELINE (experience page)
------------------------------ */
+/* ----------------------------------------------------------
+   EXPERIENCE: CAREER TIMELINE
+---------------------------------------------------------- */
 
 .tl-legend {
     display: flex;
@@ -910,7 +786,7 @@ html {
     display: flex;
     width: 100%;
     height: 150px;
-    justify-content: center;
+    justify-content: flex-end;
     font-family: var(--heading-font);
     font-size: 24px;
     color: var(--node);
@@ -1032,11 +908,24 @@ html {
     color: var(--muted);
 }
 
+.tl-sub {
+    margin: 28px 0 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* work panels: metric tiles */
 .tl-highlights {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 14px;
 }
+
+.tl-highlights.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.tl-highlights.cols-3 { grid-template-columns: repeat(3, 1fr); }
 
 .tl-hl {
     padding: 18px;
@@ -1058,25 +947,7 @@ html {
     color: var(--muted);
 }
 
-.tl-sub {
-    margin: 28px 0 12px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.tl-highlights.cols-2 { grid-template-columns: repeat(2, 1fr); }
-.tl-highlights.cols-3 { grid-template-columns: repeat(3, 1fr); }
-
-@media (max-width: 800px) {
-    .tl-highlights.cols-2,
-    .tl-highlights.cols-3 {
-        grid-template-columns: 1fr;
-    }
-}
-
+/* education panels: grouped rows and chips */
 .tl-groups {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
@@ -1143,123 +1014,9 @@ html {
 }
 
 
-/* phones: the timeline turns vertical */
-@media (max-width: 800px) {
-
-    .tl-track {
-        display: flex;
-        flex-direction: column;
-        margin-top: 20px;
-    }
-
-    .tl-track::before {
-        left: 67px;
-        right: auto;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        height: auto;
-    }
-
-    .tl-track::after {
-        display: none;
-    }
-
-    .tl-node,
-    .tl-node.down {
-        flex-direction: row;
-        align-items: center;
-        padding: 8px 0;
-        text-align: left;
-    }
-
-    .tl-node .tl-year {
-        order: 1;
-        width: 56px;
-        height: auto;
-        padding: 0;
-        align-items: center;
-        justify-content: flex-end;
-        font-size: 18px;
-    }
-
-    .tl-node .tl-dot {
-        order: 2;
-    }
-
-    .tl-node .tl-stem {
-        display: none;
-    }
-
-    .tl-node .tl-label {
-        order: 3;
-        flex: 1;
-        height: auto;
-        margin-left: 14px;
-        align-items: center;
-    }
-
-    .tl-card {
-        text-align: left;
-    }
-
-    .tl-panel {
-        padding: 26px 22px;
-    }
-}
-
-/* -----------------------------
-   FULL-SCREEN OPENING FOR INNER PAGES
------------------------------ */
-
-.page-hero {
-    min-height: calc(100vh - var(--nav-height));
-    min-height: calc(100svh - var(--nav-height));
-    box-sizing: border-box;
-    margin: 0;
-    padding: 70px max(8%, calc((100% - 1370px) / 2));
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.page-hero h1 {
-    max-width: 850px;
-}
-
-.page-hero > p:last-child {
-    max-width: 650px;
-    line-height: 1.8;
-}
-
-/* -----------------------------
-   ABOUT: fits the screen when reached from "want to know me"
------------------------------ */
-
-#about {
-    min-height: calc(100vh - var(--nav-height));
-    min-height: calc(100svh - var(--nav-height));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-top: none;
-}
-
-/* single column while the profile photo is hidden; delete this rule when the photo returns */
-#about .about-content {
-    grid-template-columns: 1fr;
-    max-width: 720px;
-}
-
-
-/* ========================================
-   INTERESTS — TRAVEL MAP
-======================================== */
-
-.travel-map-section {
-    padding-top: 85px;
-}
+/* ----------------------------------------------------------
+   INTERESTS: TRAVEL MAP
+---------------------------------------------------------- */
 
 .map-card {
     padding: 28px;
@@ -1316,6 +1073,13 @@ html {
     z-index: 1;
 }
 
+.map-error {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
 .leaflet-container {
     font-family: var(--body-font);
     background: var(--background);
@@ -1367,7 +1131,7 @@ html {
 }
 
 .legend-unvisited {
-    background: #e8e6de;
+    background: var(--land);
     border: 1px solid var(--border);
 }
 
@@ -1392,9 +1156,9 @@ html {
 }
 
 
-/* ========================================
-   INTERESTS — BUCKET LIST
-======================================== */
+/* ----------------------------------------------------------
+   INTERESTS: BUCKET LIST
+---------------------------------------------------------- */
 
 .bucket-list-items {
     max-width: 850px;
@@ -1408,7 +1172,6 @@ html {
     gap: 17px;
     padding: 21px 10px;
     border-bottom: 1px solid var(--border);
-    cursor: default;
 }
 
 .bucket-item input {
@@ -1421,7 +1184,7 @@ html {
 .bucket-item span {
     flex: 1;
     font-size: 14px;
-    transition: 0.2s;
+    transition: color 0.2s;
 }
 
 .bucket-item small {
@@ -1430,12 +1193,13 @@ html {
     letter-spacing: 0.5px;
 }
 
-.bucket-item.completed span {
+/* a ticked item is struck through automatically */
+.bucket-item:has(input:checked) span {
     text-decoration: line-through;
     color: var(--muted);
 }
 
-.bucket-item.completed small {
+.bucket-item:has(input:checked) small {
     color: var(--accent);
 }
 
@@ -1447,12 +1211,12 @@ html {
 }
 
 
-/* ========================================
-   INTERESTS — TRAVEL JOURNAL
-======================================== */
+/* ----------------------------------------------------------
+   INTERESTS: TRAVEL JOURNAL
+---------------------------------------------------------- */
 
 .travel-journal-card {
-    margin-top: 50px; 
+    margin-top: 50px;
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
     gap: 40px;
@@ -1477,7 +1241,7 @@ html {
     margin-bottom: 14px;
 }
 
-.instagram-link {
+.text-link {
     display: inline-block;
     margin-top: 12px;
     color: var(--accent);
@@ -1487,7 +1251,7 @@ html {
     padding-bottom: 5px;
 }
 
-.instagram-link:hover {
+.text-link:hover {
     opacity: 0.7;
 }
 
@@ -1521,65 +1285,9 @@ html {
 }
 
 
-/* ========================================
-   INTERESTS — RESPONSIVE
-======================================== */
-
-@media (max-width: 750px) {
-
-    .map-card {
-        padding: 18px;
-    }
-
-    #world-map {
-        height: 350px;
-    }
-
-    .travel-journal-card {
-        grid-template-columns: 1fr;
-        padding: 25px;
-    }
-
-    .travel-journal-decoration {
-        min-height: 190px;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .map-topline {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .map-counter {
-        align-items: flex-start;
-    }
-
-    #world-map {
-        height: 290px;
-    }
-
-    .bucket-item {
-        gap: 12px;
-        align-items: flex-start;
-    }
-
-    .bucket-item small {
-        text-align: right;
-    }
-
-    .travel-journal-copy h3 {
-        font-size: 27px;
-    }
-
-}
-
-
-/* ========================================
-   INTERESTS — HIKING MILESTONES
-======================================== */
+/* ----------------------------------------------------------
+   INTERESTS: HIKING MILESTONES
+---------------------------------------------------------- */
 
 .milestone-heading {
     margin: 55px 0 25px;
@@ -1598,190 +1306,6 @@ html {
     font-size: 13px;
 }
 
-.hiking-timeline {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
-    margin: 30px 0 60px;
-}
-
-.hike-card {
-    padding: 22px 17px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    transition: transform 0.25s, border-color 0.25s;
-}
-
-.hike-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-}
-
-.hike-year {
-    display: block;
-    font-family: var(--heading-font);
-    font-size: 25px;
-    color: var(--accent);
-    margin-bottom: 25px;
-}
-
-.hike-card h4 {
-    font-family: var(--heading-font);
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.35;
-}
-
-.hike-card p {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 7px;
-}
-
-.hike-type {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 5px 10px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    color: var(--accent);
-    font-size: 10px;
-}
-
-
-/* ========================================
-   INTERESTS — FITNESS
-======================================== */
-
-.fitness-block {
-    padding-top: 35px;
-    padding-bottom: 45px; 
-    border-top: 1px solid var(--border);
-    margin-bottom: 45px;  
-}
-
-.fitness-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    max-width: 700px;
-    margin-top: 25px;
-}
-
-.fitness-card {
-    padding: 25px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    transition: transform 0.25s, border-color 0.25s;
-}
-
-.fitness-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-}
-
-.fitness-icon {
-    font-size: 23px;
-    color: var(--accent);
-}
-
-.fitness-card h4 {
-    font-family: var(--heading-font);
-    font-size: 20px;
-    font-weight: 500;
-    margin: 12px 0 5px;
-}
-
-.fitness-card p {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-
-/* ========================================
-   RESPONSIVE — HIKING & FITNESS
-======================================== */
-
-@media (max-width: 900px) {
-    .hiking-timeline {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .hiking-timeline {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .fitness-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 380px) {
-    .hiking-timeline {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ========================================
-   STRAVA INTEGRATION
-======================================== */
-.strava-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-}
-
-.strava-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.strava-stat strong {
-    font-family: var(--heading-font);
-    font-size: 22px;
-    font-weight: 500;
-    color: var(--accent);
-    line-height: 1.1;
-}
-
-.strava-stat span {
-    font-size: 10px;
-    letter-spacing: 0.5px;
-    color: var(--muted);
-}
-
-.strava-note {
-    margin-top: 12px;
-    font-size: 10px;
-    color: var(--muted);
-    font-style: italic;
-}
-
-/* Fix the spacing under the Strava link */
-.fitness-block .instagram-link {
-    display: inline-block;
-    margin-top: 25px;
-    margin-bottom: 40px; /* Adds space before the travel journal card */
-}
-
-@media (max-width: 480px) {
-    .strava-stats {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-    }
-    .strava-stat strong { font-size: 18px; }
-}
-
-/* HIKES - JOURNAL ENTRY LIST */
 .journal-list {
     display: flex;
     flex-direction: column;
@@ -1798,7 +1322,7 @@ html {
     position: relative;
 }
 
-/* Subtle accent line on hover */
+/* subtle accent line on hover */
 .journal-row::before {
     content: '';
     position: absolute;
@@ -1874,14 +1398,289 @@ html {
     flex-shrink: 0;
 }
 
-/* Mobile adjustments for the list */
+
+/* ----------------------------------------------------------
+   INTERESTS: FITNESS AND STRAVA
+---------------------------------------------------------- */
+
+.fitness-block {
+    padding-top: 35px;
+    padding-bottom: 45px;
+    border-top: 1px solid var(--border);
+    margin-bottom: 45px;
+}
+
+.fitness-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 700px;
+    margin-top: 25px;
+}
+
+.fitness-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.fitness-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.fitness-icon {
+    font-size: 23px;
+    color: var(--accent);
+}
+
+.fitness-card h4 {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    font-weight: 500;
+    margin: 12px 0 5px;
+}
+
+.fitness-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.strava-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.strava-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.strava-stat strong {
+    font-family: var(--heading-font);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1.1;
+}
+
+.strava-stat span {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+}
+
+.strava-note {
+    margin-top: 12px;
+    font-size: 10px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* space under the Strava link, before the travel journal card */
+.fitness-block .text-link {
+    margin-top: 25px;
+    margin-bottom: 40px;
+}
+
+
+/* ----------------------------------------------------------
+   RESPONSIVE
+---------------------------------------------------------- */
+
+/* phones and small tablets: timeline turns vertical */
+@media (max-width: 800px) {
+
+    .tl-highlights.cols-2,
+    .tl-highlights.cols-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .tl-track {
+        display: flex;
+        flex-direction: column;
+        margin-top: 20px;
+    }
+
+    .tl-track::before {
+        left: 67px;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        height: auto;
+    }
+
+    .tl-track::after {
+        display: none;
+    }
+
+    .tl-node,
+    .tl-node.down {
+        flex-direction: row;
+        align-items: center;
+        padding: 8px 0;
+        text-align: left;
+    }
+
+    .tl-node .tl-year {
+        order: 1;
+        width: 56px;
+        height: auto;
+        padding: 0;
+        align-items: center;
+        justify-content: flex-end;
+        font-size: 18px;
+    }
+
+    .tl-node .tl-dot {
+        order: 2;
+    }
+
+    .tl-node .tl-stem {
+        display: none;
+    }
+
+    .tl-node .tl-label {
+        order: 3;
+        flex: 1;
+        height: auto;
+        margin-left: 14px;
+        align-items: center;
+    }
+
+    .tl-card {
+        text-align: left;
+    }
+
+    .tl-panel {
+        padding: 26px 22px;
+    }
+}
+
 @media (max-width: 750px) {
+
+    /* layout */
+    .about-image {
+        max-width: 400px;
+    }
+
+    .interest-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .resume-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* interests page */
+    .map-card {
+        padding: 18px;
+    }
+
+    #world-map {
+        height: 350px;
+    }
+
+    .travel-journal-card {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .travel-journal-decoration {
+        min-height: 190px;
+    }
+
     .journal-row {
         flex-wrap: wrap;
         gap: 10px;
     }
-    .journal-title { width: 100%; margin-left: 60px; margin-top: -20px; margin-bottom: 10px; }
-    .journal-leader { display: none; }
-    .journal-altitude { width: auto; text-align: left; margin-left: 60px; }
-    .journal-tag { width: auto; text-align: right; flex-grow: 1; }
+
+    .journal-title {
+        width: 100%;
+        margin-left: 60px;
+        margin-top: -20px;
+        margin-bottom: 10px;
+    }
+
+    .journal-leader {
+        display: none;
+    }
+
+    .journal-altitude {
+        width: auto;
+        text-align: left;
+        margin-left: 60px;
+    }
+
+    .journal-tag {
+        width: auto;
+        text-align: right;
+        flex-grow: 1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .fitness-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .skill-display {
+        padding: 20px;
+    }
+
+    .map-topline {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .map-counter {
+        align-items: flex-start;
+    }
+
+    #world-map {
+        height: 290px;
+    }
+
+    .bucket-item {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .bucket-item small {
+        text-align: right;
+    }
+
+    .travel-journal-copy h3 {
+        font-size: 27px;
+    }
+
+    .strava-stats {
+        gap: 8px;
+    }
+
+    .strava-stat strong {
+        font-size: 18px;
+    }
 }

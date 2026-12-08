@@ -19,18 +19,21 @@
 
     <!-- Navigation -->
     <nav class="navbar">
-        <a href="#home" class="logo">little.hortus ✳</a>
+        <a href="index.html" class="logo">little.hortus ✳</a>
 
-        <div class="nav-links">
-            <a href="index.html">about</a>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="active-link">about</a>
             <a href="experience.html">experience</a>
             <a href="projects.html">projects</a>
             <a href="interests.html">interests</a>
         </div>
 
-        <button id="theme-toggle" aria-label="Toggle dark mode">
-            ☾
-        </button>
+        <div class="nav-controls">
+            <button id="menu-toggle" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                ☰
+            </button>
+            <button id="theme-toggle" aria-label="Toggle dark mode">☾</button>
+        </div>
     </nav>
 
 
@@ -118,7 +121,7 @@
             </div>
 
         </section>
-
+    
         <!-- Footer -->
         <footer>
 

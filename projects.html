@@ -16,14 +16,21 @@
 <nav class="navbar">
     <a href="index.html" class="logo">little.hortus ✳</a>
 
-    <div class="nav-links">
-        <a href="index.html">about</a>
+    <!-- This holds the links on desktop AND the sliding drawer on mobile -->
+    <div class="nav-links" id="nav-links">
+        <a href="index.html" class="active-link">about</a>
         <a href="experience.html">experience</a>
-        <a href="projects.html" class="active-link">projects</a>
+        <a href="projects.html">projects</a>
         <a href="interests.html">interests</a>
     </div>
 
-    <button id="theme-toggle" aria-label="Toggle dark mode">☾</button>
+    <div class="nav-controls">
+        <!-- This button only appears on mobile -->
+        <button id="menu-toggle" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            ☰
+        </button>
+        <button id="theme-toggle" aria-label="Toggle dark mode">☾</button>
+    </div>
 </nav>
 
 <main>
@@ -138,12 +145,21 @@
 
     <footer>
         <h2>just a curious girl</h2>
-        <p><a href="index.html">back to home</a></p>
-    </footer>
+        <div class="footer-links">
+                <a href="mailto:chloegzq@gmail.com">email</a>
+                <a href="https://www.linkedin.com/in/chloe-goh/" target="_blank" rel="noopener">linkedin</a>
+                <a href="https://github.com/chloe-goh" target="_blank" rel="noopener">github</a>
+            </div>
 
-</main>
+            <p class="copyright">
+                © 2026 Chloe. All rights reserved.
+            </p>
 
-<script src="script.js"></script>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
