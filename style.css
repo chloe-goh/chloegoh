@@ -1533,11 +1533,14 @@ footer p {
 
     .tl-node .tl-year {
         order: 1;
-        width: 56px;
+        min-width: 75px;
+        width: auto;
         height: auto;
         padding: 0;
+        margin-right: 12px;
         align-items: center;
         justify-content: flex-end;
+        white-space: nowrap;
         font-size: 18px;
     }
 
